@@ -1,0 +1,716 @@
+[
+  {
+    "key": "mihai-bucur-bucuresti",
+    "name": "Mihai Bucur",
+    "lot": "andrologi-2026-12-23",
+    "result": "PREGĂTIT_PR"
+  },
+  {
+    "key": "mircea-merticariu-bucuresti",
+    "name": "Mircea Merticariu",
+    "lot": "andrologi-2026-12-23",
+    "result": "PREGĂTIT_PR"
+  },
+  {
+    "key": "calin-ionut-semeniuc-cluj-napoca",
+    "name": "Călin Ionuț Semeniuc",
+    "lot": "andrologi-2026-12-23",
+    "result": "ADRESĂ_INCOMPLETĂ"
+  },
+  {
+    "key": "sorin-nedelea-bucuresti",
+    "name": "Sorin Nedelea",
+    "lot": "andrologi-2026-12-23",
+    "result": "DOVADĂ_NOMINALĂ_SAU_ADRESĂ_DE_RECONFIRMAT"
+  },
+  {
+    "key": "bogdan-gabriel-buzescu-bucuresti",
+    "name": "Bogdan Gabriel Buzescu",
+    "lot": "andrologi-2026-12-23",
+    "result": "DOVADĂ_NOMINALĂ_SAU_ADRESĂ_DE_RECONFIRMAT"
+  },
+  {
+    "key": "cristian-cosmin-gagiu-bucuresti",
+    "name": "Cristian-Cosmin Gagiu",
+    "lot": "andrologi-2026-12-23",
+    "result": "DOVADĂ_NOMINALĂ_SAU_ADRESĂ_DE_RECONFIRMAT"
+  },
+  {
+    "key": "andrei-cristian-ion-bucuresti",
+    "name": "Andrei-Cristian Ion",
+    "lot": "andrologi-2026-12-23",
+    "result": "DOVADĂ_NOMINALĂ_SAU_ADRESĂ_DE_RECONFIRMAT"
+  },
+  {
+    "key": "sebastian-voinea-bucuresti",
+    "name": "Sebastian Voinea",
+    "lot": "andrologi-2026-12-23",
+    "result": "DOVADĂ_NOMINALĂ_SAU_ADRESĂ_DE_RECONFIRMAT"
+  },
+  {
+    "key": "razvan-bardan-timisoara",
+    "name": "Răzvan Bardan",
+    "lot": "andrologi-2026-12-23",
+    "result": "DOVADĂ_NOMINALĂ_SAU_ADRESĂ_DE_RECONFIRMAT"
+  },
+  {
+    "key": "stelian-ianiotescu-bucuresti",
+    "name": "Stelian Ianiotescu",
+    "lot": "andrologi-2026-12-23",
+    "result": "DOVADĂ_NOMINALĂ_SAU_ADRESĂ_DE_RECONFIRMAT"
+  },
+  {
+    "key": "alen-dumitras-bucuresti",
+    "name": "Alen Dumitraș",
+    "lot": "andrologi-2026-12-23",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "radu-mihalca-bucuresti",
+    "name": "Radu Mihalca",
+    "lot": "andrologi-2026-12-23",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "daniel-damian-bucuresti",
+    "name": "Daniel Damian",
+    "lot": "andrologi-2026-12-23",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "andrei-paunescu-timisoara",
+    "name": "Andrei Păunescu",
+    "lot": "andrologi-2026-12-23",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "ioan-coman-cluj-napoca",
+    "name": "Ioan Coman",
+    "lot": "andrologi-2026-12-23",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "alexandru-pitea-arad",
+    "name": "Alexandru Pîtea",
+    "lot": "andrologi-2026-12-23",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dragos-gavrila-sibiu",
+    "name": "Dragoș Gavrilă",
+    "lot": "andrologi-2026-12-23",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "bogdan-ene-cluj-napoca",
+    "name": "Bogdan Ene",
+    "lot": "andrologi-2026-12-23",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dana-liana-stoian-timisoara",
+    "name": "Dana Liana Stoian",
+    "lot": "andrologi-2026-12-23",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "cristian-berzan-iasi",
+    "name": "Cristian Berzan",
+    "lot": "andrologi-2026-12-23",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "eliza-cristina-bujoreanu-cluj-napoca",
+    "name": "Eliza Cristina Bujoreanu",
+    "lot": "andrologi-2026-12-24",
+    "result": "DOVADĂ_NOMINALĂ_SAU_ADRESĂ_DE_RECONFIRMAT"
+  },
+  {
+    "key": "adrian-grivei-cluj-napoca",
+    "name": "Adrian Grivei",
+    "lot": "andrologi-2026-12-24",
+    "result": "DOVADĂ_NOMINALĂ_SAU_ADRESĂ_DE_RECONFIRMAT"
+  },
+  {
+    "key": "catalin-muresan-cluj-napoca",
+    "name": "Cătălin Mureșan",
+    "lot": "andrologi-2026-12-24",
+    "result": "DOVADĂ_NOMINALĂ_SAU_ADRESĂ_DE_RECONFIRMAT"
+  },
+  {
+    "key": "paul-prundus-cluj-napoca",
+    "name": "Paul Prunduș",
+    "lot": "andrologi-2026-12-24",
+    "result": "DOVADĂ_NOMINALĂ_SAU_ADRESĂ_DE_RECONFIRMAT"
+  },
+  {
+    "key": "octavian-sabin-tataru-targu-mures",
+    "name": "Octavian Sabin Tătaru",
+    "lot": "andrologi-2026-12-24",
+    "result": "ADRESĂ_INCOMPLETĂ"
+  },
+  {
+    "key": "seyed-aghamiri-bucuresti",
+    "name": "Seyed Aghamiri",
+    "lot": "andrologi-2026-12-24",
+    "result": "PREGĂTIT_PR"
+  },
+  {
+    "key": "andrei-panus-craiova",
+    "name": "Andrei Pănuș",
+    "lot": "andrologi-2026-12-24",
+    "result": "DOVADĂ_NOMINALĂ_SAU_ADRESĂ_DE_RECONFIRMAT"
+  },
+  {
+    "key": "valentin-vargatu-ramnicu-valcea",
+    "name": "Valentin Vărgatu",
+    "lot": "andrologi-2026-12-24",
+    "result": "PREGĂTIT_PR"
+  },
+  {
+    "key": "konstantinos-vakalidis-bucuresti",
+    "name": "Konstantinos Vakalidis",
+    "lot": "andrologi-2026-12-24",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "petrisor-aurelian-geavlete-bucuresti",
+    "name": "Petrișor Aurelian Geavlete",
+    "lot": "andrologi-2026-12-24",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "daniel-diaconu-bucuresti",
+    "name": "Daniel Diaconu",
+    "lot": "andrologi-2026-12-24",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "alexandru-iulian-iordache-bucuresti",
+    "name": "Alexandru Iulian Iordache",
+    "lot": "andrologi-2026-12-24",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "marius-bogdan-bragaru-ploiesti",
+    "name": "Marius Bogdan Brăgaru",
+    "lot": "andrologi-2026-12-24",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "lucian-grad-baia-mare",
+    "name": "Lucian Grad",
+    "lot": "andrologi-2026-12-24",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "bogdan-novac-iasi",
+    "name": "Bogdan Novac",
+    "lot": "andrologi-2026-12-24",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "vlad-radasanu-iasi",
+    "name": "Vlad Rădășanu",
+    "lot": "andrologi-2026-12-24",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "cosmin-alexandru-agache-iasi",
+    "name": "Cosmin Alexandru Agache",
+    "lot": "andrologi-2026-12-24",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "vadim-macovei-iasi",
+    "name": "Vadim Macovei",
+    "lot": "andrologi-2026-12-24",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "ion-chiriac-iasi",
+    "name": "Ion Chiriac",
+    "lot": "andrologi-2026-12-24",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "adelina-miron-iasi",
+    "name": "Adelina Miron",
+    "lot": "andrologi-2026-12-24",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "rafik-khal-oradea",
+    "name": "Rafik Khal",
+    "lot": "andrologi-2026-12-25",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "daniel-porav-hodade-targu-mures",
+    "name": "Daniel Porav-Hodade",
+    "lot": "andrologi-2026-12-25",
+    "result": "DOVADĂ_NOMINALĂ_SAU_ADRESĂ_DE_RECONFIRMAT"
+  },
+  {
+    "key": "ioan-scarneciu-brasov",
+    "name": "Ioan Scârneciu",
+    "lot": "andrologi-2026-12-25",
+    "result": "ADRESĂ_INCOMPLETĂ"
+  },
+  {
+    "key": "radu-ioan-varsandan-bucuresti",
+    "name": "Radu-Ioan Vărșăndan",
+    "lot": "andrologi-2026-12-25",
+    "result": "PREGĂTIT_PR"
+  },
+  {
+    "key": "hogea-maximilian-iasi",
+    "name": "Hogea Maximilian",
+    "lot": "andrologi-2026-12-25",
+    "result": "DOVADĂ_NOMINALĂ_SAU_ADRESĂ_DE_RECONFIRMAT"
+  },
+  {
+    "key": "marin-dan-tita-floresti",
+    "name": "Marin-Dan Tiță",
+    "lot": "andrologi-2026-12-25",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "cristian-bogdan-rusu-satu-mare",
+    "name": "Cristian-Bogdan Rusu",
+    "lot": "andrologi-2026-12-25",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "vlad-horia-schitcu-cluj-napoca",
+    "name": "Vlad Horia Schițcu",
+    "lot": "andrologi-2026-12-25",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "nucu-alexandru-marica-cluj-napoca",
+    "name": "Nucu Alexandru Marica",
+    "lot": "andrologi-2026-12-25",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "cristian-mihai-condoiu-timisoara",
+    "name": "Cristian Mihai Condoiu",
+    "lot": "andrologi-2026-12-25",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "silviu-constantin-latcu-timisoara",
+    "name": "Silviu-Constantin Lațcu",
+    "lot": "andrologi-2026-12-25",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "anca-mihaela-mircea-iasi",
+    "name": "Anca Mihaela Mircea",
+    "lot": "andrologi-2026-12-25",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "pavel-onofrei-iasi",
+    "name": "Pavel Onofrei",
+    "lot": "andrologi-2026-12-25",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "lopes-audrey-iasi",
+    "name": "Lopes Audrey",
+    "lot": "andrologi-2026-12-25",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "florin-tanase-bucuresti",
+    "name": "Florin Tănase",
+    "lot": "andrologi-2026-12-25",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "adrian-aldea-brasov",
+    "name": "Adrian Aldea",
+    "lot": "andrologi-2026-12-25",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "adrian-gheorghe-hasegan-sibiu",
+    "name": "Adrian Gheorghe Hașegan",
+    "lot": "andrologi-2026-12-25",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "george-mitroi-craiova",
+    "name": "George Mitroi",
+    "lot": "andrologi-2026-12-25",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "nicolae-grigore-sibiu",
+    "name": "Nicolae Grigore",
+    "lot": "andrologi-2026-12-25",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "mihai-suciu-cluj-napoca",
+    "name": "Mihai Suciu",
+    "lot": "andrologi-2026-12-25",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dragos-mihail-trifu-cluj-napoca",
+    "name": "Dragoș Mihail Trifu",
+    "lot": "andrologi-2026-12-26",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "calin-david-buzlea-oradea",
+    "name": "Călin David Buzlea",
+    "lot": "andrologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "roxana-andra-coman-cluj-napoca",
+    "name": "Roxana Andra Coman",
+    "lot": "andrologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "yaser-karaki-cluj-napoca",
+    "name": "Yaser Karaki",
+    "lot": "andrologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "sorin-nedelcu-targu-mures",
+    "name": "Sorin Nedelcu",
+    "lot": "andrologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "viorel-zait-targu-mures",
+    "name": "Viorel Zait",
+    "lot": "andrologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "andrei-razvan-amarinei-targu-mures",
+    "name": "Andrei Răzvan Amarinei",
+    "lot": "andrologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "mihnea-bogdan-borz-targu-mures",
+    "name": "Mihnea Bogdan Borz",
+    "lot": "andrologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "norbert-arpad-szekeres-targu-mures",
+    "name": "Norbert Arpad Szekeres",
+    "lot": "andrologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "claudiu-albert-miercurea-ciuc",
+    "name": "Claudiu Albert",
+    "lot": "andrologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "viorel-dragos-radu-iasi",
+    "name": "Viorel Dragoș Radu",
+    "lot": "andrologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "viorica-andreea-ion-iasi",
+    "name": "Viorica-Andreea Ion",
+    "lot": "andrologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "andrei-sima-ploiesti",
+    "name": "Andrei Sima",
+    "lot": "andrologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "manuela-olaru-ploiesti",
+    "name": "Manuela Olaru",
+    "lot": "andrologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "mihai-stancioiu-ploiesti",
+    "name": "Mihai Stăncioiu",
+    "lot": "andrologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "edvin-sova-bacau",
+    "name": "Edvin Sova",
+    "lot": "andrologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "razvan-lucian-bobeica-focsani",
+    "name": "Răzvan Lucian Bobeică",
+    "lot": "andrologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "cristian-negoita-focsani",
+    "name": "Cristian Negoita",
+    "lot": "andrologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "andreea-cociuba-bucuresti",
+    "name": "Andreea Cociuba",
+    "lot": "andrologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "cristian-mares-bucuresti",
+    "name": "Cristian Mareș",
+    "lot": "andrologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "andrei-eugen-kis-deva",
+    "name": "Andrei-Eugen Kis",
+    "lot": "andrologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "paul-alexandru-medan-deva",
+    "name": "Paul Alexandru Medan",
+    "lot": "andrologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "adrian-cornel-maier-galati",
+    "name": "Adrian Cornel Maier",
+    "lot": "andrologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "valentin-nita-buzau",
+    "name": "Valentin Niță",
+    "lot": "andrologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "cosmin-daniel-mititelu-craiova",
+    "name": "Cosmin-Daniel Mititelu",
+    "lot": "andrologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "filip-fernando-lantos-craiova",
+    "name": "Filip Fernando Lantos",
+    "lot": "andrologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "gabriel-predoiu-bucuresti",
+    "name": "Gabriel Predoiu",
+    "lot": "andrologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "vladimir-rosca-bucuresti",
+    "name": "Vladimir Roșca",
+    "lot": "andrologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "razvan-danau-bucuresti",
+    "name": "Răzvan Dănău",
+    "lot": "andrologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "alexandru-obada-bucuresti",
+    "name": "Alexandru Obada",
+    "lot": "andrologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "ene-cosmin-victor-bucuresti",
+    "name": "Ene Cosmin-Victor",
+    "lot": "andrologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "gabriel-nicolae-georgescu-bucuresti",
+    "name": "Gabriel Nicolae Georgescu",
+    "lot": "andrologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "ovidiu-catalin-nechita-bucuresti",
+    "name": "Ovidiu-Cătălin Nechita",
+    "lot": "andrologi-2026-12-27",
+    "result": "DOVADĂ_NOMINALĂ_SAU_ADRESĂ_DE_RECONFIRMAT"
+  },
+  {
+    "key": "costin-petcu-bucuresti",
+    "name": "Costin Petcu",
+    "lot": "andrologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "catalin-baston-bucuresti",
+    "name": "Cătălin Baston",
+    "lot": "andrologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "daniel-pletea-bucuresti",
+    "name": "Daniel Pletea",
+    "lot": "andrologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "robert-stoica-bucuresti",
+    "name": "Robert Stoica",
+    "lot": "andrologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "tiberiu-alexandru-priporeanu-bucuresti",
+    "name": "Tiberiu Alexandru Priporeanu",
+    "lot": "andrologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "bogdan-florin-geavlete-bucuresti",
+    "name": "Bogdan Florin Geavlete",
+    "lot": "andrologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "andreea-bena-timisoara",
+    "name": "Andreea Bena",
+    "lot": "andrologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "maria-christina-ungureanu-iasi",
+    "name": "Maria-Christina Ungureanu",
+    "lot": "andrologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "alexandru-florescu-iasi",
+    "name": "Alexandru Florescu",
+    "lot": "andrologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "darius-purza-oradea",
+    "name": "Darius Purza",
+    "lot": "andrologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "constantin-gingu-bucuresti",
+    "name": "Constantin Gîngu",
+    "lot": "andrologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "marcian-antonio-manu-bucuresti",
+    "name": "Marcian Antonio Manu",
+    "lot": "andrologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "vlad-hurduc-bucuresti",
+    "name": "Vlad Hurduc",
+    "lot": "andrologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "bogdan-gabriel-parliteanu-bucuresti",
+    "name": "Bogdan Gabriel Pârlițeanu",
+    "lot": "andrologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "bogdan-radu-bucuresti",
+    "name": "Bogdan Radu",
+    "lot": "andrologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "rucsandra-manu-bucuresti",
+    "name": "Rucsandra Manu",
+    "lot": "andrologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "fares-ad-bucuresti",
+    "name": "Fares Ad",
+    "lot": "andrologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "emanuel-boris-alexandrescu-bucuresti",
+    "name": "Emanuel-Boris Alexandrescu",
+    "lot": "andrologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "andrei-andresanu-bucuresti",
+    "name": "Andrei Andreșanu",
+    "lot": "andrologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "cosmin-balsanu-bucuresti",
+    "name": "Cosmin Bălșanu",
+    "lot": "andrologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "raluca-borcaias-bucuresti",
+    "name": "Raluca Borcăiaș",
+    "lot": "andrologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "cristian-catalin-bucur-bucuresti",
+    "name": "Cristian-Cătălin Bucur",
+    "lot": "andrologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "catalin-andrei-bulai-bucuresti",
+    "name": "Cătălin-Andrei Bulai",
+    "lot": "andrologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "victor-cauni-bucuresti",
+    "name": "Victor Cauni",
+    "lot": "andrologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "liviu-vasile-chiperi-bucuresti",
+    "name": "Liviu-Vasile Chiperi",
+    "lot": "andrologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "ionut-dumitru-chira-bucuresti",
+    "name": "Ionuț Dumitru Chira",
+    "lot": "andrologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  }
+]

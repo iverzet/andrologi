@@ -1,0 +1,103 @@
+{
+  "id": "drive-20261228-andrologie",
+  "repository": "iverzet/andrologi",
+  "specialty": "andrologie",
+  "expectedBefore": 112,
+  "entries": [
+    {
+      "name": "Mihai Bucur",
+      "slug": "mihai-bucur-bucuresti",
+      "kind": "DOCTOR",
+      "description": "Urologie; competență în andrologie și infertilitate masculină",
+      "status": "VERIFICAT",
+      "sourceUrl": "https://www.sanador.ro/urologie-bucuresti",
+      "collectedAt": "2026-12-23",
+      "specialtyEvidence": "Pagina oficială SANADOR îl numește cu competență în andrologie și infertilitate masculină, Clinica Floreasca / Centrul FIV.",
+      "location": {
+        "city": "București",
+        "address": "Clinica SANADOR Floreasca, Calea Floreasca nr. 165, București"
+      },
+      "services": [
+        "andrologie, infertilitate masculină, recoltare spermatozoizi (MESA/PESA/TESA/TESE)"
+      ],
+      "addressSourceUrl": "https://www.sanador.ro/clinica-sanador-floreasca",
+      "independentlyCheckedAt": "2026-12-28"
+    },
+    {
+      "name": "Mircea Merticariu",
+      "slug": "mircea-merticariu-bucuresti",
+      "kind": "DOCTOR",
+      "description": "Urologie; competențe în andrologie și infertilitate masculină",
+      "status": "VERIFICAT",
+      "sourceUrl": "https://www.sanador.ro/urologie-bucuresti",
+      "collectedAt": "2026-12-23",
+      "specialtyEvidence": "Pagina oficială SANADOR îl numește cu competențe în andrologie și infertilitate masculină, Clinica Floreasca / Centrul FIV.",
+      "location": {
+        "city": "București",
+        "address": "Clinica SANADOR Floreasca, Calea Floreasca nr. 165, București"
+      },
+      "services": [
+        "andrologie, infertilitate masculină, recoltare spermatozoizi (MESA/PESA/TESA/TESE)"
+      ],
+      "addressSourceUrl": "https://www.sanador.ro/clinica-sanador-floreasca",
+      "independentlyCheckedAt": "2026-12-28"
+    },
+    {
+      "name": "Seyed Aghamiri",
+      "slug": "seyed-aghamiri-bucuresti",
+      "kind": "DOCTOR",
+      "description": "Urology and Andrology Senior Specialist Doctor, MD/PhD (medic primar urologie și andrologie)",
+      "status": "VERIFICAT",
+      "sourceUrl": "https://www.fundatia-victor-babes.ro/urology/urology.php",
+      "collectedAt": "2026-12-24",
+      "specialtyEvidence": "Pagina oficială a Fundației Dr. Victor Babeș îl numește nominal specialist senior în urologie și andrologie.",
+      "location": {
+        "city": "București",
+        "address": "Centrul de Diagnostic și Tratament Victor Babeș, Șos. Mihai Bravu nr. 281, sector 3, București"
+      },
+      "services": [
+        "proceduri și manevre urologice și andrologice, mici intervenții chirurgicale, ecografii"
+      ],
+      "addressSourceUrl": "https://www.fundatia-victor-babes.ro/autorizatii-certificari-fundatia-victor-babes.php",
+      "independentlyCheckedAt": "2026-12-28"
+    },
+    {
+      "name": "Valentin Vărgatu",
+      "slug": "valentin-vargatu-ramnicu-valcea",
+      "kind": "DOCTOR",
+      "description": "Medic specialist urolog; disfuncții erectile și andrologie, infertilitate masculină",
+      "status": "VERIFICAT",
+      "sourceUrl": "https://clinicamedstoria.ro/blog/doctor/dr-vargatu-valentin/",
+      "collectedAt": "2026-12-24",
+      "specialtyEvidence": "Profilul oficial Medstoria îi atribuie nominal secțiunea Disfuncții erectile și andrologie și infertilitatea masculină; prețul din meta-descriere nu a fost preluat (neetichetat în pagină).",
+      "location": {
+        "city": "Râmnicu Vâlcea",
+        "address": "Clinica Medstoria, Str. Patriarh Iustinian Marina nr. 45, Râmnicu Vâlcea"
+      },
+      "services": [
+        "consultație urologică, ecografie renovezicoprostatică, PSA, spermogramă (indicare/interpretare), evaluare testosteron/profil hormonal masculin, uroflowmetrie, evaluare disfuncție erectilă/varicocel"
+      ],
+      "addressSourceUrl": "https://clinicamedstoria.ro/blog/doctor/dr-vargatu-valentin/",
+      "independentlyCheckedAt": "2026-12-28"
+    },
+    {
+      "name": "Radu-Ioan Vărșăndan",
+      "slug": "radu-ioan-varsandan-bucuresti",
+      "kind": "DOCTOR",
+      "description": "Urology and Andrology Specialist Doctor (medic specialist urologie și andrologie)",
+      "status": "VERIFICAT",
+      "sourceUrl": "https://www.fundatia-victor-babes.ro/urology/urology.php",
+      "collectedAt": "2026-12-25",
+      "specialtyEvidence": "Pagina oficială a Fundației Dr. Victor Babeș îl numește nominal medic specialist în urologie și andrologie.",
+      "location": {
+        "city": "București",
+        "address": "Centrul de Diagnostic și Tratament Victor Babeș, Șos. Mihai Bravu nr. 281, sector 3, București"
+      },
+      "services": [
+        "proceduri și manevre urologice și andrologice, ecografii"
+      ],
+      "addressSourceUrl": "https://www.fundatia-victor-babes.ro/autorizatii-certificari-fundatia-victor-babes.php",
+      "independentlyCheckedAt": "2026-12-28"
+    }
+  ]
+}
