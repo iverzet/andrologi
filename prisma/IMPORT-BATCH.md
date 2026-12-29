@@ -34,3 +34,11 @@ Publicabile: Ion Dragomirișteanu (Ovidiu), Ovidiu-Cătălin Nechita (București
 consult andrologie 395 lei la Regina Maria), Dragoș Mihail Trifu (Cluj-Napoca).
 Reținute pentru aprobare: Bogdan Doroftei (Iași), Daniel Porav-Hodade (Târgu Mureș).
 Nicio fotografie. CIP necunoscut (Registrul Medicilor neverificat pentru lot).
+
+## Blocaj workflow (2026-12-29)
+Scrierea în `.github/workflows/` prin integrarea GitHub a primit 403
+(Resource not accessible by integration). Conținutul workflow-ului este în
+`prisma/import-batch.workflow.yml`; trebuie mutat manual la
+`.github/workflows/import-batch.yml` (sau acordată permisiunea Workflows
+aplicației), apoi rulat cu confirmarea de mai sus. Până atunci importul
+nu poate rula; codul, migrația și lotul sunt în PR.
