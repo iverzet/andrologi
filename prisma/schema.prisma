@@ -255,12 +255,14 @@ model Service {
 }
 
 model ProviderService {
-  providerId String
-  serviceId  String
-  duration  Int?
-  minPrice  Decimal? @db.Decimal(10, 2)
-  maxPrice  Decimal? @db.Decimal(10, 2)
-  currency  String   @default("RON")
+  providerId      String
+  serviceId       String
+  duration        Int?
+  minPrice        Decimal?  @db.Decimal(10, 2)
+  maxPrice        Decimal?  @db.Decimal(10, 2)
+  currency        String    @default("RON")
+  priceSourceUrl  String?
+  priceVerifiedAt DateTime?
   provider   Provider @relation(fields: [providerId], references: [id], onDelete: Cascade)
   service    Service  @relation(fields: [serviceId], references: [id], onDelete: Cascade)
 
