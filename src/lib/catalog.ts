@@ -47,7 +47,11 @@ export const getDoctors = cache(async (): Promise<CatalogDoctor[]> => {
   try {
     const providers = await getDb().provider.findMany({
       where: { isPublished: true, verification: "VERIFIED" },
-      include: { locations: { orderBy: { city: "asc" }, take: 1 }, services: { include: { service: true } } },
+      include: {
+        locations: { orderBy: { city: "asc" } },
+        services: { include: { service: true } },
+        practices: { include: { location: true, services: { include: { service: true } } } },
+      },
       orderBy: { name: "asc" },
     });
     return providers.flatMap((provider): CatalogDoctor[] => {
@@ -56,13 +60,37 @@ export const getDoctors = cache(async (): Promise<CatalogDoctor[]> => {
         console.warn(`[catalog] Ignoring provider ${provider.id}: no public location`);
         return [];
       }
+      const practiceServices = provider.practices.flatMap((practice) =>
+        practice.services.map(({ service, price, priceSourceUrl, priceVerifiedAt }) => ({
+          name: service.name, category: service.category, clinicName: practice.clinicName,
+          price: price ? Number(price) : null,
+          priceSourceUrl, priceVerifiedAt: priceVerifiedAt?.toISOString().slice(0, 10) ?? null,
+        })));
+      const title = provider.officialSpecialty
+        ? [provider.officialSpecialty, ...provider.practiceAreas].join(" · ")
+        : provider.kind === "DOCTOR" ? "Medic" : "Clinică";
       return [{
         id: provider.id, name: provider.name, slug: provider.slug,
-        title: provider.kind === "DOCTOR" ? "Medic" : "Clinică",
+        title,
         kind: provider.kind, city: location.city, address: location.address,
         phone: publicRomanianPhone(location.phone), email: location.email || "", description: provider.description, sourceUrl: provider.sourceUrl,
-        photoUrl: provider.photoUrl, rating: null, isFeatured: false, isDemo: false,
-        services: provider.services.map(({ service, minPrice }) => ({ name: service.name, price: minPrice ?? service.minPrice ? Number(minPrice ?? service.minPrice) : null })),
+        // Foto fără drepturi declarate nu se afișează pentru fișele noi (photoRights
+        // completat la import); fișele vechi, fără câmp, rămân ca înainte.
+        photoUrl: provider.photoRights === "FARA_DREPTURI" ? null : provider.photoUrl,
+        photoCredit: provider.photoCredit,
+        officialSpecialty: provider.officialSpecialty, practiceAreas: provider.practiceAreas,
+        locations: provider.locations.map((item) => ({
+          clinicName: item.clinicName, city: item.city, county: item.county, address: item.address,
+          phone: publicRomanianPhone(item.phone), bookingUrl: item.bookingUrl,
+          bookingPhone: publicRomanianPhone(item.bookingPhone),
+        })),
+        rating: null, isFeatured: false, isDemo: false,
+        services: practiceServices.length ? practiceServices
+          : provider.services.map(({ service, minPrice, priceSourceUrl, priceVerifiedAt }) => ({
+              name: service.name, category: service.category, clinicName: null,
+              price: minPrice ?? service.minPrice ? Number(minPrice ?? service.minPrice) : null,
+              priceSourceUrl, priceVerifiedAt: priceVerifiedAt?.toISOString().slice(0, 10) ?? null,
+            })),
       }];
     });
   } catch (error) {
@@ -72,8 +100,16 @@ export const getDoctors = cache(async (): Promise<CatalogDoctor[]> => {
 });
 export const getCity = cache(async (slug: string) => (await getCities()).find((city) => city.slug === slug));
 export const getDoctor = cache(async (slug: string) => (await getDoctors()).find((doctor) => doctor.slug === slug));
-export function filterDoctors(doctors: CatalogDoctor[], kind: string, service: string) {
-  return doctors.filter((doctor) => (!kind || doctor.kind === kind) && (!service || doctor.services.some((item) => item.name === service)));
+// Filtrare localitate + serviciu/categorie; localitatea se caută în toate
+// locațiile fișei, nu doar în prima.
+export function filterDoctors(doctors: CatalogDoctor[], kind: string, service: string,
+  category = "", city = "") {
+  return doctors.filter((doctor) =>
+    (!kind || doctor.kind === kind) &&
+    (!service || doctor.services.some((item) => item.name === service)) &&
+    (!category || doctor.services.some((item) => item.category === category)) &&
+    (!city || doctor.city === city ||
+      (doctor.locations ?? []).some((item) => item.city === city)));
 }
 
 export function getSuggestedCities(city: CatalogCity, cities: CatalogCity[], doctors: CatalogDoctor[], limit = 3) {
