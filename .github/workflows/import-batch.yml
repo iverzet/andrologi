@@ -1,0 +1,61 @@
+# ATENȚIE: acest fișier trebuie mutat manual la .github/workflows/import-batch.yml
+# (integrarea GitHub a agentului nu are permisiunea `workflows`).
+# Rulare manuală, o singură dată, după aprobarea lotului. NU se rulează la push/PR.
+name: Import lot 2026-12-29 (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Scrie PUBLICA-LOT-2026-12-29 pentru a confirma publicarea lotului aprobat"
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: import-lot-2026-12-29
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.repository == 'iverzet/andrologi' && github.ref == 'refs/heads/main' && inputs.confirm == 'PUBLICA-LOT-2026-12-29'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      ALLOW_PUBLIC_PROVIDER_IMPORT: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --no-audit
+      - run: npm run db:generate
+      - name: Validare offline lot
+        run: node_modules/.bin/tsx prisma/import-batch.ts --check
+      - name: Secret DATABASE_URL prezent? (doar existența, fără valoare)
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::error::Secretul DATABASE_URL lipsește din GitHub Actions. Adaugă-l din Settings → Secrets and variables → Actions (de pe laptop), apoi rulează din nou. Nimic nu a fost scris."
+            exit 1
+          fi
+          echo "Secret prezent."
+      - name: Backup catalog înainte de scriere (fără date de pacienți)
+        run: node_modules/.bin/tsx prisma/import-batch.ts --backup backup-catalog.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backup-catalog-inainte-lot-2026-12-29
+          path: backup-catalog.json
+          retention-days: 30
+      - name: Migrație aditivă
+        run: npx prisma migrate deploy
+      - name: Dry-run (conflicte, fără scriere)
+        run: node_modules/.bin/tsx prisma/import-batch.ts --dry-run
+      - name: Import lot (tranzacție, idempotent)
+        id: import
+        run: node_modules/.bin/tsx prisma/import-batch.ts
+      - name: Verificare live pagini publicate (200 + nume + canonical)
+        run: node_modules/.bin/tsx prisma/import-batch.ts --verify-live
+      - name: Rollback lot la eșec de verificare (dezpublicare, fără ștergeri)
+        if: failure() && steps.import.outcome == 'success'
+        run: node_modules/.bin/tsx prisma/import-batch.ts --rollback
