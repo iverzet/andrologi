@@ -24,7 +24,7 @@ export function providerSchema(doctor: CatalogDoctor) {
     "@id": new URL(`/medici/${doctor.slug}#provider`, site.url).href,
     name: doctor.name, description: doctor.description,
     url: new URL(`/medici/${doctor.slug}`, site.url).href,
-    medicalSpecialty: site.specialty,
+    medicalSpecialty: doctor.officialSpecialty ?? site.specialty,
     areaServed: { "@type": "City", name: doctor.city },
     ...(doctor.sourceUrl ? { sameAs: [doctor.sourceUrl] } : {}),
     ...telephone,

@@ -1,9 +1,15 @@
-export type Service = { name: string; price: number | null };
+export type Service = { name: string; price: number | null; category?: string | null;
+  clinicName?: string | null; priceSourceUrl?: string | null; priceVerifiedAt?: string | null };
+export type CatalogLocation = { clinicName: string | null; city: string; county: string | null;
+  address: string; phone: string; bookingUrl: string | null; bookingPhone: string | null };
 export type CatalogDoctor = {
   id: string; name: string; slug: string; title: string; kind: "DOCTOR" | "CLINIC";
   city: string; address: string; phone: string; email: string; description: string;
   sourceUrl?: string | null;
-  photoUrl: string | null; rating: number | null; isFeatured: boolean; isDemo: boolean; services: Service[];
+  photoUrl: string | null; photoCredit?: string | null;
+  officialSpecialty?: string | null; practiceAreas?: string[];
+  locations?: CatalogLocation[];
+  rating: number | null; isFeatured: boolean; isDemo: boolean; services: Service[];
 };
 export type CatalogCity = { id: string; cityName: string; slug: string; countyCode?: string; isMunicipality?: boolean; metaTitle: string; metaDescription: string; contentIntro: string };
 
