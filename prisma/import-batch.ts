@@ -1,6 +1,6 @@
 import { writeFileSync } from "node:fs";
 import { PrismaPg } from "@prisma/adapter-pg";
-import { PrismaClient } from "../src/generated/prisma/client";
+import { PrismaClient, type Prisma } from "../src/generated/prisma/client";
 import { batch20261229 as batch } from "./batches/lot-2026-12-29";
 import { findConflicts, nameKey, validateBatch, type ExistingProvider } from "./import-batch-core";
 
@@ -66,7 +66,7 @@ async function backup(client: PrismaClient, path: string) {
 }
 
 async function upsertProposals(
-  tx: Parameters<Parameters<PrismaClient["$transaction"]>[0]>[0],
+  tx: Prisma.TransactionClient,
   providerId: string | null, entityKey: string,
   proposals: typeof batch.providers[number]["proposals"],
   state: "PUBLICATA" | "NECESITA_APROBARE" | "DE_VERIFICAT" | "RESPINSA",
@@ -75,17 +75,18 @@ async function upsertProposals(
     const found = await tx.proposal.findFirst({
       where: { site: batch.site, entityKey, field: proposal.field, proposedValue: proposal.proposedValue },
     });
-    const history = [{ at: new Date().toISOString(), batch: batch.id, state }];
+    const entry = { at: new Date().toISOString(), batch: batch.id, state };
     if (found) {
+      const previous = Array.isArray(found.history) ? found.history : [];
       await tx.proposal.update({ where: { id: found.id },
         data: { state, providerId: providerId ?? found.providerId,
-          history: [...(Array.isArray(found.history) ? found.history : []), ...history] } });
+          history: [...previous, entry] as Prisma.InputJsonValue } });
     } else {
       await tx.proposal.create({ data: {
         site: batch.site, entityKey, providerId, field: proposal.field,
         proposedValue: proposal.proposedValue, oldValue: proposal.oldValue ?? null,
         sourceUrl: proposal.sourceUrl, verifiedAt: new Date(proposal.verifiedAt),
-        state, reason: proposal.reason ?? null, history,
+        state, reason: proposal.reason ?? null, history: [entry] as Prisma.InputJsonValue,
       } });
     }
   }
