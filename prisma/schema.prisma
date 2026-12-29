@@ -36,6 +36,23 @@ enum ReviewStatus {
   REJECTED
 }
 
+enum ServiceCategory {
+  ANDROLOGIE
+  INFERTILITATE_MASCULINA
+  DISFUNCTIE_ERECTILA
+  SANATATE_SEXUALA
+  DIAGNOSTIC
+  UROLOGIE
+}
+
+enum ProposalState {
+  DE_VERIFICAT
+  VALIDATA
+  NECESITA_APROBARE
+  PUBLICATA
+  RESPINSA
+}
+
 model Doctor {
   id          String       @id @default(cuid())
   name        String
@@ -161,9 +178,21 @@ model Provider {
   isPublished    Boolean      @default(false)
   sourceUrl      String?
   sourceCollectedAt DateTime?
+  // Specialitatea oficială (declarată de furnizor sau din Registrul Medicilor),
+  // separată de aria de practică andrologică.
+  officialSpecialty String?
+  officialSpecialtySource String?
+  specialtyVerifiedInRegistry Boolean @default(false)
+  practiceAreas  String[]     @default([])
+  professionalId String?      @unique
+  photoCredit    String?
+  photoRights    String?
+  photoSourceUrl String?
   createdAt      DateTime     @default(now())
   updatedAt      DateTime     @updatedAt
   locations      Location[]
+  practices      Practice[]
+  proposals      Proposal[]
   specialties    ProviderSpecialty[]
   services       ProviderService[]
   credentials    Credential[]
@@ -184,7 +213,12 @@ model Location {
   phone      String?
   email      String?
   schedule   Json     @default("{}")
+  clinicName String?
+  county     String?
+  bookingUrl String?
+  bookingPhone String?
   provider   Provider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  practices  Practice[]
 
   @@index([city])
   @@index([providerId])
@@ -209,11 +243,15 @@ model ProviderSpecialty {
 model Service {
   id        String            @id @default(cuid())
   name      String
+  category  ServiceCategory?
   duration  Int?
   minPrice  Decimal?          @db.Decimal(10, 2)
   maxPrice  Decimal?          @db.Decimal(10, 2)
   currency  String            @default("RON")
   providers ProviderService[]
+  practiceServices PracticeService[]
+
+  @@index([category])
 }
 
 model ProviderService {
@@ -276,4 +314,65 @@ model AuditLog {
   createdAt DateTime @default(now())
 
   @@index([action, createdAt])
+}
+
+// Practica = medicul/clinica la o locație concretă (clinică numită), cu sursa ei.
+// Serviciile și prețurile se leagă de practică, nu doar de medic: același medic
+// poate avea servicii/prețuri diferite la clinici diferite.
+model Practice {
+  id         String   @id @default(cuid())
+  providerId String
+  locationId String
+  clinicName String
+  sourceUrl  String?
+  verifiedAt DateTime?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  provider   Provider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  location   Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  services   PracticeService[]
+
+  @@unique([providerId, locationId])
+  @@index([providerId])
+  @@index([locationId])
+}
+
+model PracticeService {
+  id              String   @id @default(cuid())
+  practiceId      String
+  serviceId       String
+  price           Decimal? @db.Decimal(10, 2)
+  currency        String   @default("RON")
+  priceSourceUrl  String?
+  priceVerifiedAt DateTime?
+  sourceUrl       String?
+  verifiedAt      DateTime?
+  practice        Practice @relation(fields: [practiceId], references: [id], onDelete: Cascade)
+  service         Service  @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@unique([practiceId, serviceId])
+  @@index([serviceId])
+}
+
+// Propunere per câmp, cu stare și istoric: nimic nu se publică automat din
+// NECESITA_APROBARE; conflictele ajung aici pentru aprobare.
+model Proposal {
+  id            String        @id @default(cuid())
+  site          String        @default("andrologi.ro")
+  entityKey     String
+  providerId    String?
+  field         String
+  proposedValue String        @db.Text
+  oldValue      String?       @db.Text
+  sourceUrl     String?
+  verifiedAt    DateTime?
+  state         ProposalState @default(DE_VERIFICAT)
+  reason        String?       @db.Text
+  history       Json          @default("[]")
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  provider      Provider?     @relation(fields: [providerId], references: [id], onDelete: SetNull)
+
+  @@index([site, entityKey, state])
+  @@index([providerId])
 }
