@@ -13,7 +13,9 @@
     "db:validate": "prisma validate",
     "db:migrate": "prisma migrate deploy",
     "db:seed": "prisma db seed",
-    "db:import-public-providers": "tsx prisma/import-public-providers.ts"
+    "db:import-public-providers": "tsx prisma/import-public-providers.ts",
+    "db:import-batch": "tsx prisma/import-batch.ts",
+    "db:check-batch": "tsx prisma/import-batch.ts --check"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.2",
