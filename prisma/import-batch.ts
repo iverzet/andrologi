@@ -1,11 +1,14 @@
 import { writeFileSync } from "node:fs";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient, type Prisma } from "../src/generated/prisma/client";
-import { batch20261229 as batch } from "./batches/lot-2026-12-29";
+import { batch20261229 } from "./batches/lot-2026-12-29";
+import { batch20261230 } from "./batches/lot-2026-12-30";
+import type { Batch } from "./import-batch-core";
 import { findConflicts, nameKey, validateBatch, type ExistingProvider } from "./import-batch-core";
 
 // Importator generalizat pe loturi (modelul lotului fix de 3, parametrizat).
-// Moduri: --check (offline) | --backup <fișier> | --dry-run | (implicit) import
+// Moduri: --batch <lot-id> (implicit lot-2026-12-30) + --check (offline) |
+//         --backup <fișier> | --dry-run | (implicit) import
 //         | --verify-live | --rollback
 // Scrierea în producție cere workflow_dispatch pe main + ALLOW_PUBLIC_PROVIDER_IMPORT.
 // Tranzacție serializabilă: la eșec/conflict nu se scrie nimic (restaurare = rollback DB).
@@ -13,7 +16,16 @@ import { findConflicts, nameKey, validateBatch, type ExistingProvider } from "./
 // (slug cu alt conținut, CIP duplicat, nume+afiliere) opresc lotul pentru aprobare.
 // Fișele NECESITA_APROBARE se salvează doar ca Proposal, niciodată publicate automat.
 
+const BATCHES: Record<string, Batch> = {
+  "lot-2026-12-29": batch20261229,
+  "lot-2026-12-30": batch20261230,
+};
 const args = process.argv.slice(2);
+const batchFlag = args.indexOf("--batch");
+const batchId = batchFlag >= 0 ? args[batchFlag + 1] : "lot-2026-12-30";
+const batch: Batch = BATCHES[batchId] ?? (() => {
+  throw Error(`Lot necunoscut: ${batchId ?? "(lipsă)"}. Loturi disponibile: ${Object.keys(BATCHES).join(", ")}`);
+})();
 const mode = args.includes("--check") ? "check"
   : args.includes("--backup") ? "backup"
   : args.includes("--dry-run") ? "dry-run"
