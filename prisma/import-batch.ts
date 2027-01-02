@@ -3,11 +3,13 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient, type Prisma } from "../src/generated/prisma/client";
 import { batch20261229 } from "./batches/lot-2026-12-29";
 import { batch20261230 } from "./batches/lot-2026-12-30";
+import { batch20261231 } from "./batches/lot-2026-12-31";
+import { batch20270102 } from "./batches/lot-2027-01-02";
 import type { Batch } from "./import-batch-core";
 import { findConflicts, nameKey, validateBatch, type ExistingProvider } from "./import-batch-core";
 
 // Importator generalizat pe loturi (modelul lotului fix de 3, parametrizat).
-// Moduri: --batch <lot-id> (implicit lot-2026-12-30) + --check (offline) |
+// Moduri: --batch <lot-id> (implicit lot-2027-01-02) + --check (offline) |
 //         --backup <fișier> | --dry-run | (implicit) import
 //         | --verify-live | --rollback
 // Scrierea în producție cere workflow_dispatch pe main + ALLOW_PUBLIC_PROVIDER_IMPORT.
@@ -19,10 +21,12 @@ import { findConflicts, nameKey, validateBatch, type ExistingProvider } from "./
 const BATCHES: Record<string, Batch> = {
   "lot-2026-12-29": batch20261229,
   "lot-2026-12-30": batch20261230,
+  "lot-2026-12-31": batch20261231,
+  "lot-2027-01-02": batch20270102,
 };
 const args = process.argv.slice(2);
 const batchFlag = args.indexOf("--batch");
-const batchId = batchFlag >= 0 ? args[batchFlag + 1] : "lot-2026-12-30";
+const batchId = batchFlag >= 0 ? args[batchFlag + 1]  : "lot-2027-01-02";
 const batch: Batch = BATCHES[batchId] ?? (() => {
   throw Error(`Lot necunoscut: ${batchId ?? "(lipsă)"}. Loturi disponibile: ${Object.keys(BATCHES).join(", ")}`);
 })();
