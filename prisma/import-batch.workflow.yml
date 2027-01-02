@@ -1,23 +1,24 @@
-# ATENȚIE: acest fișier trebuie mutat manual la .github/workflows/import-batch.yml
-# (integrarea GitHub nu are permisiune de scriere pe workflow-uri: 403 la 2026-12-29).
+# COPIAZĂ O SINGURĂ DATĂ peste .github/workflows/import-batch.yml (GitHub App nu are permisiune workflows).
+# După copiere: import automat la fiecare push cu lot nou + zilnic 08:30, fără pas manual.
 name: Import lot verificat (generalizat)
 on:
   workflow_dispatch:
     inputs:
       batch_id:
         description: "Lotul de importat (prisma/batches/<batch_id>.ts)"
-        required: true
-        default: "lot-2027-01-02"
-        type: choice
-        options:
-          - lot-2027-01-02
-          - lot-2026-12-31
-          - lot-2026-12-30
-          - lot-2026-12-29
+        required: false
+        type: string
       confirm:
         description: "Scrie PUBLICA-LOT pentru a confirma publicarea lotului ales"
         required: true
         type: string
+  push:
+    branches: [main]
+    paths:
+      - 'prisma/batches/**'
+      - 'prisma/import-batch.ts'
+  schedule:
+    - cron: '30 6 * * *'
 permissions:
   contents: read
 concurrency:
@@ -25,7 +26,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   import:
-    if: github.repository == 'iverzet/andrologi' && github.ref == 'refs/heads/main' && inputs.confirm == 'PUBLICA-LOT'
+    if: github.repository == 'iverzet/andrologi' && github.ref == 'refs/heads/main' && (github.event_name != 'workflow_dispatch' || inputs.confirm == 'PUBLICA-LOT')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -38,33 +39,32 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Determină lotul (input sau cel mai nou)
+        id: batch
+        run: |
+          B="${{ inputs.batch_id }}"
+          if [ -z "$B" ]; then B=$(ls prisma/batches/lot-*.ts | sort | tail -1 | sed 's|.*/||;s|\.ts$||'); fi
+          echo "id=$B" >> "$GITHUB_OUTPUT"; echo "Lot: $B"
       - run: npm ci --ignore-scripts --no-audit
       - run: npm run db:generate
       - name: Validare offline lot
-        run: node_modules/.bin/tsx prisma/import-batch.ts --check --batch "${{ inputs.batch_id }}"
-      - name: Secret DATABASE_URL prezent? (doar existența, fără valoare)
-        run: |
-          if [ -z "$DATABASE_URL" ]; then
-            echo "::error::Secretul DATABASE_URL lipsește din GitHub Actions. Adaugă-l din Settings → Secrets and variables → Actions (de pe laptop), apoi rulează din nou. Nimic nu a fost scris."
-            exit 1
-          fi
-          echo "Secret prezent."
-      - name: Backup catalog înainte de scriere (fără date de pacienți)
-        run: node_modules/.bin/tsx prisma/import-batch.ts --backup backup-catalog.json --batch "${{ inputs.batch_id }}"
+        run: node_modules/.bin/tsx prisma/import-batch.ts --check --batch "${{ steps.batch.outputs.id }}"
+      - name: Backup catalog înainte de scriere
+        run: node_modules/.bin/tsx prisma/import-batch.ts --backup backup-catalog.json --batch "${{ steps.batch.outputs.id }}"
       - uses: actions/upload-artifact@v4
         with:
-          name: backup-catalog-inainte-${{ inputs.batch_id }}
+          name: backup-catalog-inainte-${{ steps.batch.outputs.id }}
           path: backup-catalog.json
           retention-days: 30
       - name: Migrație aditivă
         run: npx prisma migrate deploy
       - name: Dry-run (conflicte, fără scriere)
-        run: node_modules/.bin/tsx prisma/import-batch.ts --dry-run --batch "${{ inputs.batch_id }}"
+        run: node_modules/.bin/tsx prisma/import-batch.ts --dry-run --batch "${{ steps.batch.outputs.id }}"
       - name: Import lot (tranzacție, idempotent)
         id: import
-        run: node_modules/.bin/tsx prisma/import-batch.ts --batch "${{ inputs.batch_id }}"
-      - name: Verificare live pagini publicate (200 + nume + canonical)
-        run: node_modules/.bin/tsx prisma/import-batch.ts --verify-live --batch "${{ inputs.batch_id }}"
-      - name: Rollback lot la eșec de verificare (dezpublicare, fără ștergeri)
+        run: node_modules/.bin/tsx prisma/import-batch.ts --batch "${{ steps.batch.outputs.id }}"
+      - name: Verificare live pagini publicate
+        run: node_modules/.bin/tsx prisma/import-batch.ts --verify-live --batch "${{ steps.batch.outputs.id }}"
+      - name: Rollback lot la eșec de verificare
         if: failure() && steps.import.outcome == 'success'
-        run: node_modules/.bin/tsx prisma/import-batch.ts --rollback --batch "${{ inputs.batch_id }}"
+        run: node_modules/.bin/tsx prisma/import-batch.ts --rollback --batch "${{ steps.batch.outputs.id }}"
