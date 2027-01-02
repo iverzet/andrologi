@@ -7,9 +7,11 @@ on:
       batch_id:
         description: "Lotul de importat (prisma/batches/<batch_id>.ts)"
         required: true
-        default: "lot-2026-12-30"
+        default: "lot-2027-01-02"
         type: choice
         options:
+          - lot-2027-01-02
+          - lot-2026-12-31
           - lot-2026-12-30
           - lot-2026-12-29
       confirm:
