@@ -26,7 +26,7 @@ const BATCHES: Record<string, Batch> = {
 };
 const args = process.argv.slice(2);
 const batchFlag = args.indexOf("--batch");
-const batchId = batchFlag >= 0 ? args[batchFlag + 1]  : "lot-2027-01-02";
+const batchId = batchFlag >= 0 ? args[batchFlag + 1] : Object.keys(BATCHES).sort().at(-1);
 const batch: Batch = BATCHES[batchId] ?? (() => {
   throw Error(`Lot necunoscut: ${batchId ?? "(lipsă)"}. Loturi disponibile: ${Object.keys(BATCHES).join(", ")}`);
 })();
@@ -38,7 +38,7 @@ const mode = args.includes("--check") ? "check"
 
 function guard() {
   if (!process.env.DATABASE_URL || process.env.ALLOW_PUBLIC_PROVIDER_IMPORT !== "true" ||
-      process.env.GITHUB_EVENT_NAME !== "workflow_dispatch" ||
+      !["workflow_dispatch","push","schedule"].includes(process.env.GITHUB_EVENT_NAME ?? "") ||
       process.env.GITHUB_REF !== "refs/heads/main" ||
       process.env.GITHUB_REPOSITORY !== "iverzet/andrologi" || process.env.VERCEL)
     throw Error("Import neautorizat sau DATABASE_URL lipsește (secret neadăugat?)");
